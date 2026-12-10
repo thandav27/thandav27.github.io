@@ -413,6 +413,79 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   .post-nav .newer { text-align: left; }
 }
 
+/* ---------- Home: the latest entry, opened ---------- */
+.featured { text-align: center; margin-bottom: 1rem; }
+.featured .section-label { margin-bottom: 1.4rem; }
+.featured-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6vw, 2.9rem);
+  line-height: 1.1;
+  margin: .2rem 0 .4rem;
+}
+.featured-title a { text-decoration: none; }
+.featured-excerpt { text-align: left; margin: 1.8rem 0 1.4rem; }
+.featured-excerpt p { margin: 0; }
+.featured-excerpt p::first-letter {
+  font-family: var(--display);
+  float: left;
+  font-size: 4.6em;
+  line-height: .8;
+  padding: .08em .1em 0 0;
+  color: var(--accent);
+}
+.featured-lead {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.4;
+  color: var(--accent);
+  max-width: 30rem;
+  margin: 1.6rem auto 1.6rem;
+}
+.continue {
+  display: inline-block;
+  font-size: .85rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: .15rem;
+}
+.continue:hover { border-bottom-color: var(--accent); color: var(--accent); }
+.home-list { margin-top: 3rem; text-align: center; }
+.home-list .dots { margin-bottom: 2rem; }
+
+.more-entries { text-align: center; margin-top: 2.6rem; }
+.more-entries .fleuron { font-size: 1.2rem; margin-bottom: .5rem; }
+.more-note { font-style: italic; color: var(--muted); margin: 0 0 1rem; }
+.more-link {
+  display: inline-block;
+  font-size: .85rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  padding: .65rem 1.3rem .6rem 1.5rem;
+  transition: background-color .2s ease, color .2s ease;
+}
+.more-link:hover { background: var(--accent); color: var(--bg); }
+
+/* ---------- Whole entries are clickable ---------- */
+.post-item, .featured { position: relative; }
+.entry-link::after { content: ""; position: absolute; inset: 0; }
+.continue, .post-item .post-meta a { position: relative; z-index: 1; }
+.post-item:hover .post-link, .featured:hover .featured-title a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.post-item:hover .post-link, .featured:hover .featured-title a { color: var(--text); }
+
 /* ---------- About: framed photo beside the text ---------- */
 .author { display: flow-root; }
 .author > p { margin: 0; }

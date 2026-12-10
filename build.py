@@ -105,6 +105,11 @@ def render_markdown(text):
     )
 
 
+def first_paragraph(html_text):
+    m = re.search(r"<p>.*?</p>", html_text, re.S)
+    return m.group(0) if m else ""
+
+
 def reading_time(text):
     words = len(re.findall(r"\w+", text))
     return max(1, math.ceil(words / CONFIG.get("words_per_minute", 200)))
@@ -148,6 +153,7 @@ def load_posts(include_drafts=False):
             "description": meta.get("description", ""),
             "slug": slugify(slug),
             "html": render_markdown(body),
+            "excerpt": first_paragraph(render_markdown(body)),
             "minutes": reading_time(body),
             "draft": str(meta.get("draft", "false")).lower() == "true",
         })
@@ -229,7 +235,7 @@ def layout(content, title=None, description=None, path="", active="", home=False
 <header class="site-header">
   {'' if home else f'<a class="site-title" href="{url()}">{esc(CONFIG["title"])}</a>'}
   <nav>
-    {nav_link('archive/', 'Archive', 'archive')}<span class="sep">·</span>
+    {nav_link('archive/', 'Entries', 'archive')}<span class="sep">·</span>
     {nav_link('tags/', 'Themes', 'tags')}<span class="sep">·</span>
     {nav_link('about/', 'About', 'about')}
     <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
@@ -266,7 +272,7 @@ def post_list(posts, show_description=True):
         draft = ' <span class="draft-badge">draft</span>' if p["draft"] else ""
         items.append(f"""<li class="post-item">
   <div class="numeral">{p['number']}</div>
-  <a class="post-link" href="{p['url']}">{esc(p['title'])}</a>{draft}
+  <a class="post-link entry-link" href="{p['url']}">{esc(p['title'])}</a>{draft}
   {desc}
   <div class="post-meta">{post_meta_line(p)}</div>
 </li>""")
@@ -278,28 +284,59 @@ def post_list(posts, show_description=True):
 # --------------------------------------------------------------------------
 
 def build_home(posts):
-    latest = posts[: CONFIG.get("posts_on_home", 8)]
-    more = ""
-    if len(posts) > len(latest):
-        more = f'<p class="more"><a href="{url("archive/")}">All {len(posts)} entries →</a></p>'
-    elif posts:
-        more = f'<p class="more"><a href="{url("archive/")}">Browse the archive →</a></p>'
-    body = post_list(latest) if posts else "<p>No entries yet. The first one is coming.</p>"
     words = CONFIG["title"].split()
     if len(words) == 3:   # "The Compound Journal" -> The *Compound* / Journal
         title_html = f"{esc(words[0])} <em>{esc(words[1])}</em><br>{esc(words[2])}"
     else:
         title_html = esc(CONFIG["title"])
+
+    if posts:
+        latest = posts[0]
+        # The one-line description is the hook; fall back to the opening paragraph if there is none.
+        if latest["description"]:
+            lead = f'<p class="featured-lead">{esc(latest["description"])}</p>'
+        else:
+            lead = f'<div class="prose featured-excerpt">{latest["excerpt"]}</div>'
+        featured = f"""<section class="featured">
+  <p class="section-label">The latest entry</p>
+  <div class="numeral">{latest['number']}</div>
+  <h2 class="featured-title"><a class="entry-link" href="{latest['url']}">{esc(latest['title'])}</a></h2>
+  <div class="post-meta">{post_meta_line(latest)}</div>
+  {lead}
+  <a class="continue" href="{latest['url']}">Read the full entry <span aria-hidden="true">→</span></a>
+</section>"""
+    else:
+        featured = "<p>No entries yet. The first one is coming.</p>"
+
+    earlier = posts[1: CONFIG.get("posts_on_home", 8)]
+    earlier_html = ""
+    if earlier:
+        earlier_html = f"""<section class="home-list">
+  <div class="dots" aria-hidden="true">· · ·</div>
+  <p class="section-label">Earlier entries</p>
+  {post_list(earlier)}
+</section>"""
+    more = ""
+    hidden = len(posts) - (1 + len(earlier))
+    if hidden > 0:
+        words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+        count = words[hidden] if hidden < len(words) else str(hidden)
+        noun = "entry" if hidden == 1 else "entries"
+        more = f"""<section class="more-entries">
+  <div class="fleuron" aria-hidden="true">❦</div>
+  <p class="more-note">{count.capitalize()} more {noun} in the journal.</p>
+  <a class="more-link" href="{url("archive/")}">See all {len(posts)} entries <span aria-hidden="true">→</span></a>
+</section>"""
+
     content = f"""<section class="masthead">
   <div class="fleuron" aria-hidden="true">❦</div>
   <h1>{title_html}</h1>
   <p class="tagline">{esc(CONFIG['tagline'])}</p>
   <div class="dots" aria-hidden="true">· · ·</div>
 </section>
-<section class="home-list">
-  {body}
-  {more}
-</section>"""
+{featured}
+{earlier_html}
+{more}"""
     write("index.html", layout(content, path="", home=True))
 
 
@@ -350,9 +387,9 @@ def build_archive(posts):
         )
         sections.append(f'<section class="year"><h2>{year}</h2><ul class="archive-list">{rows}</ul></section>')
     count = f"{len(posts)} entr{'y' if len(posts) == 1 else 'ies'}, newest first."
-    content = f"""<header class="page-header"><h1>Archive</h1><p class="lede">{count}</p></header>
+    content = f"""<header class="page-header"><h1>Entries</h1><p class="lede">{count}</p></header>
 {''.join(sections)}"""
-    write("archive/index.html", layout(content, "Archive", path="archive/", active="archive"))
+    write("archive/index.html", layout(content, "Entries", path="archive/", active="archive"))
 
 
 def build_tags(posts):
