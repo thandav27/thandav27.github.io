@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Writing Desk · {{TITLE}}</title>
+<link rel="icon" href="{{BASE}}static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{BASE}}static/style.css">
+<script>
+(function () {
+  var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+})();
+</script>
+<style>
+  .desk { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .desk-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; }
+  .desk-top a, .desk-top button { color: var(--accent); text-decoration: none; }
+  .desk h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 6vw, 3rem); text-align: center; margin: 1.6rem 0 .2rem; }
+  .desk .sub { text-align: center; font-style: italic; color: var(--muted); margin: 0 0 2rem; }
+
+  .row { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.6rem; }
+  .row select { flex: 1; min-width: 12rem; }
+
+  label.field { display: block; margin-bottom: 1.1rem; }
+  label.field > span { display: block; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  label.field small { text-transform: none; letter-spacing: 0; font-style: italic; color: var(--muted); font-size: .95rem; margin-left: .4rem; }
+
+  input[type=text], input[type=password], select, textarea {
+    width: 100%; font: inherit; color: var(--text); background: var(--paper);
+    border: 1px solid var(--rule); border-radius: 4px; padding: .55rem .75rem;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  #title { font-family: var(--display); font-size: 1.9rem; padding: .4rem .75rem; }
+  textarea#content { min-height: 26rem; line-height: 1.65; resize: vertical; font-size: 1.2rem; }
+
+  .tabs { display: flex; justify-content: space-between; align-items: flex-end; gap: .5rem; flex-wrap: wrap; border-bottom: 1px solid var(--rule); margin-bottom: .6rem; }
+  .tabs .tab-btns button { background: none; border: none; font: inherit; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding: .4rem .2rem; margin-right: 1rem; cursor: pointer; border-bottom: 2px solid transparent; }
+  .tabs .tab-btns button[aria-selected=true] { color: var(--text); border-bottom-color: var(--accent); }
+  .toolbar { display: flex; gap: .3rem; flex-wrap: wrap; padding-bottom: .4rem; }
+  .toolbar button { font: inherit; font-size: .95rem; min-width: 2.1rem; background: var(--paper); color: var(--text); border: 1px solid var(--rule); border-radius: 4px; padding: .15rem .45rem; cursor: pointer; }
+  .toolbar button:hover { border-color: var(--accent); color: var(--accent); }
+
+  #preview { min-height: 26rem; padding: 1.5rem 1.25rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; }
+  #preview .post-header, #preview .post-header h1 { text-align: left; margin-bottom: 1.8rem; }
+
+  .meta-line { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; font-style: italic; color: var(--muted); font-size: 1rem; margin: .5rem 0 1.6rem; }
+
+  .actions { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: flex-end; }
+  .btn { font: inherit; font-size: .82rem; letter-spacing: .18em; text-transform: uppercase; padding: .7rem 1.1rem; border-radius: 4px; cursor: pointer; border: 1px solid var(--accent); background: none; color: var(--accent); }
+  .btn:hover { background: var(--paper); }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .btn.primary:hover { filter: brightness(1.1); background: var(--accent); }
+  .btn.small { padding: .45rem .8rem; font-size: .72rem; }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .linklike { background: none; border: none; font: inherit; cursor: pointer; padding: 0; }
+
+  #status { margin-top: 1.2rem; padding: .9rem 1.1rem; border-radius: 4px; border-left: 3px solid var(--accent); background: var(--paper); display: none; }
+  #status.show { display: block; }
+  #status.error { border-left-color: #a4471f; }
+  #status a { color: var(--accent); }
+
+  details.settings { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+  details.settings summary { cursor: pointer; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+  details.settings .hint { font-size: 1.05rem; color: var(--muted); }
+  details.settings ol { padding-left: 1.3rem; font-size: 1.05rem; }
+  .editing-note { font-style: italic; color: var(--muted); margin: -.8rem 0 1.4rem; font-size: 1.05rem; }
+</style>
+</head>
+<body>
+<div class="desk">
+  <div class="desk-top">
+    <a href="{{BASE}}">← {{TITLE}}</a>
+    <button class="linklike theme-toggle-desk" type="button" aria-label="Toggle dark mode">☾ / ☀</button>
+  </div>
+
+  <div class="fleuron" style="text-align:center;margin-top:1.5rem" aria-hidden="true">❦</div>
+  <h1>The Writing Desk</h1>
+  <p class="sub">Write here. Press publish. The journal does the rest.</p>
+
+  <div class="row">
+    <select id="existing" aria-label="Choose an entry to edit">
+      <option value="">✎ A new entry</option>
+    </select>
+    <button class="btn small" id="load-list" type="button">Load my entries</button>
+  </div>
+  <p class="editing-note" id="editing-note" hidden></p>
+
+  <label class="field"><span>Title</span>
+    <input type="text" id="title" placeholder="What is this entry called?" autocomplete="off">
+  </label>
+  <label class="field"><span>Themes <small>comma-separated, e.g. change, philosophy</small></span>
+    <input type="text" id="tags" placeholder="change, experiences" autocomplete="off">
+  </label>
+  <label class="field"><span>One-line description <small>shown on the home page</small></span>
+    <input type="text" id="description" placeholder="A sentence that makes someone want to read on" autocomplete="off">
+  </label>
+
+  <div class="tabs">
+    <div class="tab-btns" role="tablist">
+      <button type="button" role="tab" id="tab-write" aria-selected="true">Write</button>
+      <button type="button" role="tab" id="tab-preview" aria-selected="false">Preview</button>
+    </div>
+    <div class="toolbar" id="toolbar">
+      <button type="button" data-act="h2" title="Section heading">H</button>
+      <button type="button" data-act="bold" title="Bold"><b>B</b></button>
+      <button type="button" data-act="italic" title="Italic"><i>I</i></button>
+      <button type="button" data-act="quote" title="Quote">❝</button>
+      <button type="button" data-act="list" title="List">•</button>
+      <button type="button" data-act="link" title="Link">🔗</button>
+      <button type="button" data-act="break" title="Section break">❦</button>
+    </div>
+  </div>
+
+  <textarea id="content" placeholder="Start writing…&#10;&#10;A blank line starts a new paragraph."></textarea>
+  <div id="preview" hidden></div>
+
+  <div class="meta-line">
+    <span id="counts">0 words</span>
+    <span id="autosave">Autosaved in this browser</span>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="new-entry" type="button">Clear</button>
+    <button class="btn" id="download" type="button">Download .md</button>
+    <button class="btn" id="save-draft" type="button">Save as draft</button>
+    <button class="btn primary" id="publish" type="button">Publish ❦</button>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <details class="settings" id="settings">
+    <summary>Connection to GitHub</summary>
+    <p class="hint">Publishing saves your entry into your blog's GitHub repository, and the site rebuilds itself in about a minute. This needs a one-time access key, which is stored only in this browser.</p>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>.</li>
+      <li>Name it "Writing Desk", pick an expiry, and under <em>Repository access</em> choose <em>Only select repositories</em> → your blog repo.</li>
+      <li>Under <em>Permissions → Repository permissions</em>, set <em>Contents</em> to <em>Read and write</em>. Nothing else.</li>
+      <li>Generate it, copy it, and paste it below.</li>
+    </ol>
+    <label class="field"><span>Repository <small>username/repo-name</small></span>
+      <input type="text" id="repo" autocomplete="off">
+    </label>
+    <label class="field"><span>Branch</span>
+      <input type="text" id="branch" autocomplete="off">
+    </label>
+    <label class="field"><span>Access token</span>
+      <input type="password" id="token" autocomplete="off" placeholder="github_pat_…">
+    </label>
+    <div class="actions">
+      <button class="btn small" id="forget" type="button">Forget token</button>
+      <button class="btn small" id="test" type="button">Test connection</button>
+      <button class="btn small primary" id="save-settings" type="button">Save</button>
+    </div>
+  </details>
+</div>
+
+<script src="{{BASE}}static/vendor/marked.min.js"></script>
+<script>
+var CFG = {{CONFIG}};
+var $ = function (id) { return document.getElementById(id); };
+
+/* ---------- small storage helper (never throws) ---------- */
+var store = {
+  get: function (k, d) { try { var v = localStorage.getItem('tcj.' + k); return v === null ? d : v; } catch (e) { return d; } },
+  set: function (k, v) { try { localStorage.setItem('tcj.' + k, v); } catch (e) {} },
+  del: function (k) { try { localStorage.removeItem('tcj.' + k); } catch (e) {} }
+};
+
+/* ---------- state ---------- */
+var editing = null;   // {path, sha, date} when editing an existing entry
+
+/* ---------- helpers ---------- */
+function slugify(text) {
+  return text.toLowerCase().trim()
+    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .normalize('NFKD').replace(/[^a-z0-9\s_-]/g, '')
+    .replace(/[\s_-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+function today() {
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function oneLine(s) { return s.replace(/\s+/g, ' ').trim(); }
+function parseTags(s) {
+  return s.split(',').map(function (t) { return t.replace(/[\[\]"']/g, '').trim().toLowerCase(); }).filter(Boolean);
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; });
+}
+function toBase64(str) {
+  var bytes = new TextEncoder().encode(str), bin = '';
+  for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function fromBase64(b64) {
+  var bin = atob(b64.replace(/\n/g, '')), bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function liveUrl(path) {
+  var slug = path.replace(/^posts\//, '').replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
+  return CFG.site_url.replace(/\/$/, '') + CFG.base_path.replace(/\/$/, '') + '/posts/' + slugify(slug) + '/';
+}
+
+function buildFile(draft) {
+  var tags = parseTags($('tags').value);
+  return '---\n' +
+    'title: ' + oneLine($('title').value) + '\n' +
+    'date: ' + (editing ? editing.date : today()) + '\n' +
+    'tags: [' + tags.join(', ') + ']\n' +
+    'description: ' + oneLine($('description').value) + '\n' +
+    'draft: ' + (draft ? 'true' : 'false') + '\n' +
+    '---\n\n' + $('content').value.replace(/\s+$/, '') + '\n';
+}
+
+function parseFile(text) {
+  var meta = {}, body = text;
+  if (text.indexOf('---') === 0) {
+    var parts = text.split('---');
+    var front = parts[1];
+    body = parts.slice(2).join('---').replace(/^\n+/, '');
+    front.split('\n').forEach(function (line) {
+      var i = line.indexOf(':');
+      if (i < 0) return;
+      var k = line.slice(0, i).trim().toLowerCase(), v = line.slice(i + 1).trim();
+      if (v.charAt(0) === '[' && v.slice(-1) === ']') v = v.slice(1, -1);
+      meta[k] = v.replace(/^["']|["']$/g, '');
+    });
+  }
+  return { meta: meta, body: body };
+}
+
+/* ---------- status ---------- */
+function status(html, isError) {
+  var el = $('status');
+  el.innerHTML = html;
+  el.className = 'show' + (isError ? ' error' : '');
+}
+
+/* ---------- GitHub API ---------- */
+function settings() {
+  return {
+    repo: store.get('repo', CFG.github_repo),
+    branch: store.get('branch', CFG.github_branch || 'main'),
+    token: store.get('token', '')
+  };
+}
+function gh(path, opts) {
+  opts = opts || {};
+  var s = settings();
+  var headers = { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + s.token, 'X-GitHub-Api-Version': '2022-11-28' };
+  if (opts.body) headers['Content-Type'] = 'application/json';
+  return fetch('https://api.github.com/repos/' + s.repo + (path ? '/' + path : ''), { method: opts.method || 'GET', headers: headers, body: opts.body })
+    .then(function (r) {
+      if (r.ok) return r.json();
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        var err = new Error(j.message || r.statusText); err.status = r.status; throw err;
+      });
+    });
+}
+function explain(err) {
+  if (err.status === 401) return 'GitHub rejected the access token. It may have expired or been mistyped. Paste a new one under "Connection to GitHub".';
+  if (err.status === 403) return 'The token doesn\'t have permission. Check it has <em>Contents: Read and write</em> on your blog repository.';
+  if (err.status === 404) return 'Couldn\'t find the repository. Check the name under "Connection to GitHub" (username/repo-name) and that the token can access it.';
+  if (err.status === 409) return 'This entry changed on GitHub since you opened it. Reload it from "Load my entries" and try again.';
+  return 'Something went wrong: ' + escapeHtml(err.message || String(err));
+}
+function needToken() {
+  if (settings().token) return false;
+  $('settings').open = true;
+  $('token').focus();
+  status('First, connect the desk to GitHub: follow the four steps below and paste your access token.', true);
+  return true;
+}
+
+/* ---------- publish ---------- */
+function freePath(date, slug, n) {
+  var path = 'posts/' + date + '-' + slug + (n > 1 ? '-' + n : '') + '.md';
+  return gh('contents/' + path + '?ref=' + encodeURIComponent(settings().branch))
+    .then(function () { return freePath(date, slug, n + 1); })      // exists → try next
+    .catch(function (e) { if (e.status === 404) return path; throw e; });
+}
+
+function publish(draft) {
+  var title = oneLine($('title').value);
+  if (!title) { status('Give the entry a title first.', true); $('title').focus(); return; }
+  if (!$('content').value.trim()) { status('The entry is empty. Write something first.', true); $('content').focus(); return; }
+  if (needToken()) return;
+  if (editing && !confirm('Update "' + title + '" on GitHub' + (draft ? ' as a draft' : ' and the live site') + '?')) return;
+
+  var buttons = [$('publish'), $('save-draft')];
+  buttons.forEach(function (b) { b.disabled = true; });
+  status(draft ? 'Saving draft…' : 'Publishing…');
+
+  var pathPromise = editing ? Promise.resolve(editing.path)
+                            : freePath(today(), slugify(title) || 'entry', 1);
+  pathPromise.then(function (path) {
+    var body = { message: (editing ? 'Update entry: ' : 'New entry: ') + title + (draft ? ' (draft)' : ''),
+                 content: toBase64(buildFile(draft)), branch: settings().branch };
+    if (editing) body.sha = editing.sha;
+    return gh('contents/' + path, { method: 'PUT', body: JSON.stringify(body) }).then(function (res) {
+      editing = { path: path, sha: res.content.sha, date: editing ? editing.date : today() };
+      showEditing();
+      saveLocal();
+      if (draft) {
+        status('Draft saved to GitHub as <code>' + escapeHtml(path) + '</code>. It won\'t appear on the site until you press Publish.');
+      } else {
+        var u = liveUrl(path);
+        status('❦ Published. Your entry will be live in about a minute at<br><a href="' + u + '" target="_blank" rel="noopener">' + escapeHtml(u) + '</a>');
+      }
+    });
+  }).catch(function (e) { status(explain(e), true); })
+    .then(function () { buttons.forEach(function (b) { b.disabled = false; }); });
+}
+
+/* ---------- editing existing entries ---------- */
+function loadList() {
+  if (needToken()) return;
+  status('Loading your entries…');
+  gh('contents/posts?ref=' + encodeURIComponent(settings().branch)).then(function (files) {
+    var sel = $('existing');
+    sel.length = 1;
+    files.filter(function (f) { return /\.md$/.test(f.name); })
+      .sort(function (a, b) { return b.name.localeCompare(a.name); })
+      .forEach(function (f) {
+        var o = document.createElement('option');
+        o.value = f.path; o.textContent = f.name.replace(/\.md$/, '');
+        sel.appendChild(o);
+      });
+    status('Loaded ' + (sel.length - 1) + ' entries. Pick one from the list to edit it.');
+  }).catch(function (e) { status(explain(e), true); });
+}
+
+function openEntry(path) {
+  if (!path) { clearForm(); return; }
+  if (dirty() && !confirm('Replace what\'s in the editor with this entry?')) { $('existing').value = editing ? editing.path : ''; return; }
+  status('Opening…');
+  gh('contents/' + path + '?ref=' + encodeURIComponent(settings().branch)).then(function (f) {
+    var parsed = parseFile(fromBase64(f.content));
+    $('title').value = parsed.meta.title || '';
+    $('tags').value = (parsed.meta.tags || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean).join(', ');
+    $('description').value = parsed.meta.description || '';
+    $('content').value = parsed.body.replace(/\s+$/, '');
+    editing = { path: path, sha: f.sha, date: parsed.meta.date || today() };
+    showEditing(parsed.meta.draft === 'true');
+    update();
+    status('Opened. Make your changes, then Publish to update it.');
+  }).catch(function (e) { status(explain(e), true); });
+}
+
+function showEditing(isDraft) {
+  var n = $('editing-note');
+  if (editing) {
+    n.hidden = false;
+    n.textContent = 'Editing ' + editing.path.replace(/^posts\//, '') + (isDraft ? ' (draft)' : '') + '. Its address stays the same even if you change the title.';
+    $('existing').value = editing.path;
+    if ($('existing').value !== editing.path) {
+      var o = document.createElement('option'); o.value = editing.path; o.textContent = editing.path.replace(/^posts\/|\.md$/g, '');
+      $('existing').appendChild(o); $('existing').value = editing.path;
+    }
+  } else {
+    n.hidden = true;
+    $('existing').value = '';
+  }
+}
+
+/* ---------- local autosave ---------- */
+function fields() { return { title: $('title').value, tags: $('tags').value, description: $('description').value, content: $('content').value, editing: editing }; }
+function dirty() { var f = fields(); return !!(f.title || f.content); }
+function saveLocal() { store.set('draft', JSON.stringify(fields())); $('autosave').textContent = 'Autosaved in this browser · ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+function restoreLocal() {
+  try {
+    var f = JSON.parse(store.get('draft', 'null'));
+    if (!f) return;
+    $('title').value = f.title || ''; $('tags').value = f.tags || ''; $('description').value = f.description || ''; $('content').value = f.content || '';
+    editing = f.editing || null;
+    showEditing();
+  } catch (e) {}
+}
+function clearForm() {
+  ['title', 'tags', 'description', 'content'].forEach(function (id) { $(id).value = ''; });
+  editing = null; showEditing(); store.del('draft'); update();
+  $('status').className = '';
+}
+
+/* ---------- counts & preview ---------- */
+function update() {
+  var words = ($('content').value.match(/[\p{L}\p{N}']+/gu) || []).length;
+  var mins = Math.max(1, Math.ceil(words / (CFG.words_per_minute || 200)));
+  $('counts').textContent = words + ' word' + (words === 1 ? '' : 's') + ' · ' + mins + ' min read';
+  if (!$('preview').hidden) renderPreview();
+}
+function renderPreview() {
+  var tags = parseTags($('tags').value);
+  var eyebrow = 'Entry · ' + (tags[0] ? 'Of ' + tags[0].charAt(0).toUpperCase() + tags[0].slice(1) : 'Unsorted');
+  $('preview').innerHTML =
+    '<header class="post-header"><p class="eyebrow">' + escapeHtml(eyebrow) + '</p><h1>' + escapeHtml($('title').value || 'Untitled') + '</h1>' +
+    '<div class="post-meta">' + escapeHtml($('counts').textContent) + '</div></header>' +
+    '<div class="prose">' + marked.parse($('content').value || '*Nothing written yet.*') + '</div>';
+}
+function setTab(preview) {
+  $('tab-write').setAttribute('aria-selected', String(!preview));
+  $('tab-preview').setAttribute('aria-selected', String(preview));
+  $('content').hidden = preview; $('preview').hidden = !preview; $('toolbar').style.visibility = preview ? 'hidden' : 'visible';
+  if (preview) renderPreview();
+}
+
+/* ---------- toolbar ---------- */
+function surround(before, after, placeholder) {
+  var ta = $('content'), s = ta.selectionStart, e = ta.selectionEnd, v = ta.value;
+  var sel = v.slice(s, e) || placeholder;
+  ta.value = v.slice(0, s) + before + sel + after + v.slice(e);
+  ta.focus(); ta.selectionStart = s + before.length; ta.selectionEnd = s + before.length + sel.length;
+}
+function linePrefix(prefix) {
+  var ta = $('content'), s = ta.selectionStart, e = ta.selectionEnd, v = ta.value;
+  var start = v.lastIndexOf('\n', s - 1) + 1;
+  var block = v.slice(start, e).split('\n').map(function (l) { return prefix + l; }).join('\n');
+  ta.value = v.slice(0, start) + block + v.slice(e);
+  ta.focus(); ta.selectionStart = ta.selectionEnd = start + block.length;
+}
+$('toolbar').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  var act = b.getAttribute('data-act');
+  if (act === 'bold') surround('**', '**', 'bold text');
+  else if (act === 'italic') surround('*', '*', 'italic text');
+  else if (act === 'h2') linePrefix('## ');
+  else if (act === 'quote') linePrefix('> ');
+  else if (act === 'list') linePrefix('- ');
+  else if (act === 'break') surround('\n\n---\n\n', '', '');
+  else if (act === 'link') { var u = prompt('Link address (https://…)'); if (u) surround('[', '](' + u + ')', 'link text'); }
+  update(); saveLocal();
+});
+
+/* ---------- wire up ---------- */
+['title', 'tags', 'description', 'content'].forEach(function (id) {
+  $(id).addEventListener('input', function () { update(); saveLocal(); });
+});
+$('tab-write').addEventListener('click', function () { setTab(false); });
+$('tab-preview').addEventListener('click', function () { setTab(true); });
+$('publish').addEventListener('click', function () { publish(false); });
+$('save-draft').addEventListener('click', function () { publish(true); });
+$('load-list').addEventListener('click', loadList);
+$('existing').addEventListener('change', function () { openEntry(this.value); });
+$('new-entry').addEventListener('click', function () { if (!dirty() || confirm('Clear the editor and start a new entry?')) clearForm(); });
+$('download').addEventListener('click', function () {
+  var title = oneLine($('title').value) || 'untitled';
+  var name = editing ? editing.path.replace(/^posts\//, '') : today() + '-' + (slugify(title) || 'entry') + '.md';
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buildFile(false)], { type: 'text/markdown' }));
+  a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+});
+$('save-settings').addEventListener('click', function () {
+  store.set('repo', $('repo').value.trim()); store.set('branch', $('branch').value.trim() || 'main');
+  if ($('token').value.trim()) store.set('token', $('token').value.trim());
+  $('token').value = ''; $('token').placeholder = settings().token ? 'Saved ✓ (paste a new one to replace it)' : 'github_pat_…';
+  status('Settings saved in this browser.');
+});
+$('forget').addEventListener('click', function () { store.del('token'); $('token').placeholder = 'github_pat_…'; status('Token removed from this browser.'); });
+$('test').addEventListener('click', function () {
+  if (needToken()) return;
+  status('Checking…');
+  gh('').then(function (r) {
+    var ok = r.permissions && r.permissions.push;
+    status(ok ? '✓ Connected to <strong>' + escapeHtml(r.full_name) + '</strong>. You\'re ready to publish.'
+              : 'Connected to ' + escapeHtml(r.full_name) + ', but the token can\'t write to it. Set <em>Contents: Read and write</em>.', !ok);
+  }).catch(function (e) { status(explain(e), true); });
+});
+document.querySelector('.theme-toggle-desk').addEventListener('click', function () {
+  var r = document.documentElement, next = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next); try { localStorage.setItem('theme', next); } catch (e) {}
+});
+window.addEventListener('beforeunload', saveLocal);
+
+/* ---------- start ---------- */
+(function init() {
+  var s = settings();
+  $('repo').value = s.repo; $('branch').value = s.branch;
+  if (s.token) $('token').placeholder = 'Saved ✓ (paste a new one to replace it)';
+  restoreLocal();
+  update();
+})();
+</script>
+</body>
+</html>

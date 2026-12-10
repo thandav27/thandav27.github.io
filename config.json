@@ -1,0 +1,13 @@
+{
+  "title": "The Compound Journal",
+  "tagline": "Notes on life, experience, and constant change.",
+  "author": "Thandava Krishna Attuluri",
+  "description": "A personal journal on life, experiences, philosophy, and constant change.",
+  "site_url": "https://thandav27.github.io",
+  "base_path": "/",
+  "github_repo": "thandav27/thandav27.github.io",
+  "github_branch": "main",
+  "posts_on_home": 8,
+  "words_per_minute": 200,
+  "language": "en"
+}

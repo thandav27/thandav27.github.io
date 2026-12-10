@@ -1,0 +1,414 @@
+/* im-fell-english-latin-400-normal */
+@font-face {
+  font-family: 'IM Fell English';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/im-fell-english-latin-400-normal.woff2) format("woff2");
+}
+/* im-fell-english-latin-400-italic */
+@font-face {
+  font-family: 'IM Fell English';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/im-fell-english-latin-400-italic.woff2) format("woff2");
+}
+/* eb-garamond-latin-400-normal */
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2");
+}
+/* eb-garamond-latin-ext-400-normal */
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/eb-garamond-latin-ext-400-normal.woff2) format("woff2");
+}
+/* eb-garamond-latin-400-italic */
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/eb-garamond-latin-400-italic.woff2) format("woff2");
+}
+/* eb-garamond-latin-ext-400-italic */
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/eb-garamond-latin-ext-400-italic.woff2) format("woff2");
+}
+/* eb-garamond-latin-600-normal */
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/eb-garamond-latin-600-normal.woff2) format("woff2");
+}
+/* eb-garamond-latin-ext-600-normal */
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/eb-garamond-latin-ext-600-normal.woff2) format("woff2");
+}
+
+/* ======================================================================
+   The Compound Journal — "Old Almanac"
+   Display: IM Fell English · Text: EB Garamond (both bundled, see fonts/)
+   ====================================================================== */
+
+:root {
+  --bg: #efe8d8;
+  --paper: #f4eee1;
+  --text: #24211b;
+  --muted: #6e6555;
+  --accent: #1f4d3a;
+  --rule: #d3c7ae;
+  --selection: #d6e2d2;
+
+  --display: "IM Fell English", "EB Garamond", Georgia, serif;
+  --serif: "EB Garamond", Garamond, Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --measure: 36rem;
+}
+
+[data-theme="dark"] {
+  --bg: #191b18;
+  --paper: #1f221e;
+  --text: #e9e2d1;
+  --muted: #a39a87;
+  --accent: #93c2a3;
+  --rule: #363a33;
+  --selection: #2f4a3b;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.62;
+  font-feature-settings: "liga", "kern", "onum";
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+::selection { background: var(--selection); }
+
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: .18em; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .5rem 1rem; }
+
+.site-header, main, .site-footer {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  padding-top: 2.6rem;
+  padding-bottom: 3rem;
+  text-align: center;
+}
+
+.site-title {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .3rem .7rem;
+  font-size: .82rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.site-header nav a { color: var(--accent); text-decoration: none; }
+.site-header nav a:hover { color: var(--text); }
+.site-header nav a[aria-current="page"] { color: var(--text); border-bottom: 1px solid var(--accent); }
+.site-header nav .sep { color: var(--muted); }
+
+.theme-toggle {
+  margin-left: .6rem;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: .85rem;
+  line-height: 1;
+  padding: .32rem .5rem;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="dark"] .icon-sun { display: inline; }
+
+/* ---------- Ornaments ---------- */
+
+.fleuron { color: var(--accent); font-size: 1.7rem; line-height: 1; }
+.dots { color: var(--muted); letter-spacing: .6em; margin-left: .6em; }
+
+/* ---------- Home ---------- */
+
+.masthead { text-align: center; margin-bottom: 2.8rem; }
+.masthead .fleuron { margin-bottom: .6rem; }
+.masthead h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3rem, 9vw, 4.6rem);
+  line-height: .98;
+  margin: 0 0 .9rem;
+}
+.masthead h1 em { color: var(--accent); }
+.tagline {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--muted);
+  margin: 0 0 1.8rem;
+}
+
+.post-list { list-style: none; margin: 0; padding: 0; }
+
+.home-list .post-item, .tag-page .post-item { text-align: center; padding: 1.1rem 1rem; }
+
+.post-item { padding: 1.1rem 0; }
+
+.numeral {
+  font-family: var(--display);
+  color: var(--accent);
+  font-size: 1rem;
+  letter-spacing: .25em;
+  margin-left: .25em;
+}
+
+.post-link {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: 1.85rem;
+  line-height: 1.2;
+  text-decoration: none;
+  margin: .1rem 0 .15rem;
+}
+
+.post-desc { margin: 0 0 .2rem; color: var(--text); opacity: .85; font-size: 1.15rem; }
+
+.post-meta { font-style: italic; font-size: 1.05rem; color: var(--muted); }
+.post-meta .dot { margin: 0 .4rem; }
+
+.draft-badge {
+  font-size: .7rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #a4471f;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: .05rem .35rem;
+  vertical-align: middle;
+}
+
+.more { text-align: center; margin-top: 2rem; }
+.more a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: .85rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.section-label {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: .85rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: center;
+  margin: 0 0 1rem;
+}
+
+/* ---------- Page headers ---------- */
+
+.page-header { text-align: center; margin-bottom: 2.5rem; }
+.page-header h1, .post-header h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 6vw, 3.1rem);
+  line-height: 1.06;
+  margin: 0 0 .6rem;
+}
+.eyebrow {
+  font-size: .85rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 .5rem;
+}
+.lede { font-style: italic; color: var(--muted); margin: 0; }
+.lede a { color: var(--accent); }
+
+/* ---------- Post ---------- */
+
+.post-header { margin-bottom: 2.4rem; }
+
+.prose > :first-child { margin-top: 0; }
+.prose p { margin: 0 0 1.15em; hyphens: auto; }
+
+.prose > p:first-of-type::first-letter {
+  font-family: var(--display);
+  float: left;
+  font-size: 4.6em;
+  line-height: .8;
+  padding: .08em .1em 0 0;
+  color: var(--accent);
+}
+
+.prose h2 { font-family: var(--display); font-weight: 400; font-size: 1.75rem; line-height: 1.2; margin: 2em 0 .6em; }
+.prose h3 { font-family: var(--display); font-weight: 400; font-style: italic; font-size: 1.4rem; margin: 1.7em 0 .5em; }
+.prose a { color: var(--accent); }
+.prose strong { font-weight: 600; }
+
+.prose blockquote {
+  margin: 1.8em 1.5rem;
+  padding: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--accent);
+}
+.prose blockquote p { margin: 0 0 .5em; }
+
+.prose hr { border: none; text-align: center; margin: 2.2em 0; }
+.prose hr::after { content: "❦"; color: var(--accent); font-size: 1.4rem; }
+
+.prose img { max-width: 100%; height: auto; border-radius: 2px; }
+.prose figure { margin: 2em 0; }
+.prose figcaption { font-style: italic; font-size: 1rem; color: var(--muted); text-align: center; margin-top: .5rem; }
+
+.prose ul, .prose ol { padding-left: 1.4rem; margin: 0 0 1.15em; }
+.prose li { margin-bottom: .3em; }
+.prose li::marker { color: var(--accent); }
+
+.prose code { font-family: var(--mono); font-size: .75em; background: var(--paper); padding: .1em .35em; border-radius: 3px; }
+.prose pre { background: var(--paper); padding: 1rem 1.25rem; border-radius: 4px; overflow-x: auto; font-size: .95rem; line-height: 1.5; }
+.prose pre code { background: none; padding: 0; }
+
+.prose .footnote { font-size: 1.05rem; color: var(--muted); margin-top: 3rem; }
+.prose .footnote hr { margin: 0 0 1.2rem; border-top: 1px solid var(--rule); }
+.prose .footnote hr::after { content: none; }
+.prose sup a { text-decoration: none; }
+
+.post-tags { margin-top: 2.4rem; text-align: center; }
+.tag {
+  display: inline-block;
+  margin: .2rem .3rem;
+  font-size: .8rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+}
+.tag:hover { border-color: var(--accent); }
+
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3.2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+.post-nav a { font-family: var(--display); font-size: 1.25rem; line-height: 1.25; text-decoration: none; }
+.post-nav a span {
+  display: block;
+  font-family: var(--serif);
+  font-size: .78rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .3rem;
+}
+.post-nav .newer { text-align: right; }
+
+.related { margin-top: 3.2rem; }
+.related .post-item { text-align: center; padding: .8rem 0; }
+.related .post-link { font-size: 1.45rem; }
+
+/* ---------- Archive & themes ---------- */
+
+.year { margin-bottom: 2.4rem; }
+.year h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--accent);
+  text-align: center;
+  margin: 0 0 .8rem;
+}
+.archive-list { list-style: none; margin: 0; padding: 0; }
+.archive-list li { display: flex; align-items: baseline; gap: 1.2rem; padding: .45rem 0; border-top: 1px solid var(--rule); }
+.archive-list li:first-child { border-top: none; }
+.archive-list time { flex: 0 0 3.8rem; font-style: italic; font-size: 1.05rem; color: var(--muted); }
+.archive-list a { font-family: var(--display); font-size: 1.3rem; text-decoration: none; }
+
+.tag-index { list-style: none; margin: 0; padding: 0; text-align: center; }
+.tag-index li { display: inline-block; margin: .35rem .8rem; }
+.tag-index a { font-family: var(--display); font-size: 1.5rem; text-decoration: none; }
+.tag-index .count { font-style: italic; font-size: 1rem; color: var(--muted); margin-left: .3rem; }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: 4.5rem;
+  padding-bottom: 3rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+  font-style: italic;
+}
+.site-footer .fleuron { font-size: 1.3rem; font-style: normal; margin-bottom: .6rem; }
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--accent); }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 560px) {
+  body { font-size: 1.2rem; }
+  .site-header { padding-top: 1.8rem; padding-bottom: 2.2rem; }
+  .post-link { font-size: 1.6rem; }
+  .post-nav { grid-template-columns: 1fr; }
+  .post-nav .newer { text-align: left; }
+}
