@@ -413,31 +413,15 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   .post-nav .newer { text-align: left; }
 }
 
-/* ---------- About: author card (arched frontispiece portrait) ---------- */
-.author-card {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-.author-card > p { margin: 0; flex: none; }
-.prose .author-photo {
+/* ---------- About portrait ---------- */
+.prose .portrait { margin: 0 auto 2.2rem; max-width: 22rem; }
+.prose .portrait img {
   display: block;
-  width: 8.5rem;
+  width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  max-width: none;
-  margin: 0;
-  padding: .3rem;
+  border-radius: 2px;
+  padding: .5rem;
   background: var(--paper);
-  border: 1px solid var(--accent);
-  border-radius: 4.25rem 4.25rem 3px 3px;
-  outline: 1px solid var(--rule);
-  outline-offset: 4px;
-}
-.author-text p { margin: 0; hyphens: manual; }
-
-@media (max-width: 560px) {
-  .author-card { flex-direction: column; text-align: center; gap: 1.4rem; }
-  .prose .author-photo { width: 7rem; border-radius: 3.5rem 3.5rem 3px 3px; }
+  border: 1px solid var(--rule);
+  box-shadow: 0 1px 0 var(--rule), 0 12px 28px -18px rgba(0, 0, 0, .45);
 }
