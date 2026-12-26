@@ -4,7 +4,7 @@ title: To My First Love
 
 Some think they have taken your place in my heart;
 little they know I had built it from the start
-for you, and you only, each wall and each beam,
+for you, each wall and each beam,
 a room that still waits like the end of a dream.
 
 A few came along who were good, it is true,
