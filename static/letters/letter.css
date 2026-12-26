@@ -1,0 +1,182 @@
+@font-face {
+  font-family: 'Pinyon Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/pinyon-script-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");
+  unicode-range: U+0, U+D, U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/cormorant-garamond-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+197, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E2-1E3, U+1E6-1EB, U+1F8-21B, U+232-233, U+237, U+244, U+251, U+259, U+261, U+268, U+289, U+2BC, U+2BE-2BF, U+2C7-2C8, U+2CA-2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1DB0, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AA-20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+2113, U+A729, U+A78B-A78C;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/cormorant-garamond-latin-ext-400-italic.woff2) format("woff2");
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+197, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1E2-1E3, U+1E6-1EB, U+1F8-21B, U+232-233, U+237, U+244, U+251, U+259, U+261, U+268, U+289, U+2BC, U+2BE-2BF, U+2C7, U+2CA-2CB, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E30-1E31, U+1E36-1E3B, U+1E3E-1E4B, U+1E5A-1E63, U+1E6C-1E6F, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6-20A7, U+20AA-20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+2113, U+A729, U+A78B-A78C;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");
+  unicode-range: U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");
+  unicode-range: U+0, U+D, U+20-7E, U+A0-B4, U+B6-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+
+/* ======================================================================
+   Letters — a separate theme, not part of The Compound Journal.
+   Script: Pinyon Script · Text: Cormorant Garamond (bundled, OFL)
+   ====================================================================== */
+
+:root {
+  --ink: #3a2c45;
+  --ink-soft: #6f5f78;
+  --rose: #b4646f;
+  --paper: #fbf6ef;
+  --edge: #eaded2;
+  --seal: #8c2a37;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Cormorant Garamond", Garamond, Georgia, serif;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, .55), transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(180, 100, 111, .18), transparent 55%),
+    linear-gradient(160deg, #eedfd7 0%, #e6d2cc 45%, #dcc6c6 100%);
+  display: flex;
+  justify-content: center;
+  padding: 4.5rem 1.2rem 5rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+.letter {
+  position: relative;
+  width: 100%;
+  max-width: 35rem;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, .8), transparent 40%),
+    var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  padding: 3.6rem 3rem 5.5rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .9) inset,
+    0 2px 4px rgba(58, 44, 69, .06),
+    0 30px 60px -30px rgba(58, 44, 69, .45);
+}
+
+.letter::before {               /* a faint inner rule, like letter paper */
+  content: "";
+  position: absolute;
+  inset: .7rem;
+  border: 1px solid rgba(180, 100, 111, .18);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+h1 {
+  font-family: "Pinyon Script", cursive;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9vw, 3.6rem);
+  line-height: 1.1;
+  text-align: center;
+  margin: 0 0 .4rem;
+  color: var(--ink);
+}
+
+.flourish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  color: var(--rose);
+  margin: 0 0 2.6rem;
+  font-size: 1.1rem;
+}
+.flourish::before, .flourish::after {
+  content: "";
+  width: 4.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose));
+}
+.flourish::after { transform: scaleX(-1); }
+
+.verse {
+  font-style: italic;
+  font-size: 1.32rem;
+  line-height: 1.75;
+  text-align: center;
+}
+.verse p { margin: 0 0 1.7rem; }
+.verse p:last-child { margin-bottom: 0; }
+
+.seal {
+  position: absolute;
+  left: 50%;
+  bottom: -2.1rem;
+  transform: translateX(-50%) rotate(-8deg);
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 35% 30%, #b2414f, var(--seal) 55%, #61161f);
+  box-shadow: 0 6px 14px -6px rgba(60, 10, 20, .6), inset 0 -3px 6px rgba(0, 0, 0, .25);
+  display: grid;
+  place-items: center;
+}
+.seal span {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 220, 220, .35);
+  display: grid;
+  place-items: center;
+  font-family: "Pinyon Script", cursive;
+  font-size: 1.9rem;
+  color: rgba(255, 228, 228, .85);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, .3);
+  padding-top: .2rem;
+}
+
+@media (max-width: 560px) {
+  body { padding: 2.2rem .8rem 4rem; }
+  .letter { padding: 2.6rem 1rem 4.6rem; }
+  .letter::before { inset: .45rem; }
+  .verse { font-size: clamp(.92rem, 4.35vw, 1.18rem); line-height: 1.7; }
+}

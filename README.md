@@ -112,3 +112,12 @@ That's it. GitHub rebuilds and redeploys automatically.
 parchment and deep green, with a matching dark mode. Both fonts are bundled in `static/fonts/`
 (SIL Open Font License), so the site makes no requests to Google or any other third party.
 Colours live at the top of `static/style.css` if you ever want to tweak them.
+
+## Letters (not on the website)
+
+`letters/` holds personal pieces with their own theme (`static/letters/`: Pinyon Script +
+Cormorant Garamond, letter paper and a wax seal). The live site never builds them: no page,
+no link, nothing in the feed or sitemap. To read one with its theme, run `python build.py serve`
+and open http://localhost:8000/letters/<name>/ (e.g. `/letters/to-my-first-love/`).
+
+Heads-up: this repository is public, so the text in `letters/` can still be read on GitHub.

@@ -7,7 +7,7 @@ Turns Markdown files in posts/ and pages/ into a complete website in _site/.
 Usage:
     python build.py                 Build the site into _site/
     python build.py --drafts        Build, including posts marked `draft: true`
-    python build.py serve           Build and preview at http://localhost:8000
+    python build.py serve           Build and preview at http://localhost:8000 (includes letters)
     python build.py new "My title"  Create a new post file for today
 
 Or write in the browser: open /write/ on your site (The Writing Desk).
@@ -465,6 +465,47 @@ def build_sitemap(posts, pages):
                          f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 
 
+LETTERS_DIR = ROOT / "letters"
+
+
+def build_letters():
+    """Letters: standalone pages with their own theme, at /letters/<slug>/.
+    Built ONLY for the local preview (python build.py serve, or --letters).
+    The deployed site never includes them. Note: the .md files are still readable in the public repo."""
+    if not LETTERS_DIR.exists():
+        return 0
+    count = 0
+    for file in sorted(LETTERS_DIR.glob("*.md")):
+        meta, body = parse_front_matter(file.read_text(encoding="utf-8"), file)
+        title = meta.get("title", file.stem.replace("-", " ").title())
+        verse = markdown.markdown(body, extensions=["extra", "smarty", "nl2br"], output_format="html5")
+        page = f"""<!DOCTYPE html>
+<html lang="{CONFIG.get('language', 'en')}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>{esc(title)}</title>
+<link rel="stylesheet" href="{url('static/letters/letter.css')}">
+</head>
+<body>
+<main class="letter">
+  <h1>{esc(title)}</h1>
+  <div class="flourish" aria-hidden="true">❀</div>
+  <div class="verse">
+{verse}
+  </div>
+  <div class="seal" aria-hidden="true"><span>T</span></div>
+</main>
+</body>
+</html>
+"""
+        write(f"letters/{slugify(file.stem)}/index.html", page)
+        count += 1
+    return count
+
+
 def build_editor():
     """The Writing Desk: a private editor page at /write/ (not linked, not indexed)."""
     template = (ROOT / "editor" / "write.html").read_text(encoding="utf-8")
@@ -492,11 +533,13 @@ def related_posts(post, posts, exclude=(), limit=3):
 # Commands
 # --------------------------------------------------------------------------
 
-def build(include_drafts=False):
+def build(include_drafts=False, include_letters=False):
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    shutil.copytree(STATIC_DIR, OUT / "static")
+    # Letters (and their theme) are never deployed: only the local preview builds them.
+    ignore = None if include_letters else shutil.ignore_patterns("letters")
+    shutil.copytree(STATIC_DIR, OUT / "static", ignore=ignore)
     (OUT / ".nojekyll").write_text("")  # tell GitHub Pages not to run Jekyll
 
     posts = load_posts(include_drafts)
@@ -513,6 +556,9 @@ def build(include_drafts=False):
     build_pages(pages)
     build_404()
     build_editor()
+    if include_letters:
+        n = build_letters()
+        print(f"Letters (local preview only): {n} at /letters/<name>/")
     build_feed(posts)
     build_sitemap(posts, pages)
     print(f"Built {len(posts)} posts and {len(pages)} pages into {OUT.relative_to(ROOT)}/")
@@ -524,7 +570,7 @@ def serve(port=8000):
 
     CONFIG["base_path"] = "/"          # local preview always lives at the root
     CONFIG["site_url"] = f"http://localhost:{port}"
-    build(include_drafts=True)
+    build(include_drafts=True, include_letters=True)
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(OUT))
     print(f"Previewing at http://localhost:{port}  (drafts included, Ctrl+C to stop)")
     http.server.ThreadingHTTPServer(("", port), handler).serve_forever()
@@ -558,4 +604,4 @@ if __name__ == "__main__":
             sys.exit('Usage: python build.py new "Post title"')
         new_post(" ".join(args[1:]))
     else:
-        build(include_drafts="--drafts" in args)
+        build(include_drafts="--drafts" in args, include_letters="--letters" in args)
