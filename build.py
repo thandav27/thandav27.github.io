@@ -470,8 +470,9 @@ LETTERS_DIR = ROOT / "letters"
 
 def build_letters():
     """Letters: standalone pages with their own theme, at /letters/<slug>/.
-    Built ONLY for the local preview (python build.py serve, or --letters).
-    The deployed site never includes them. Note: the .md files are still readable in the public repo."""
+    Published but hidden: not linked from the journal (no menu, home, entries, themes, RSS or
+    sitemap) and marked noindex. Reachable only by its direct address. The .md text is also
+    readable in the public repo."""
     if not LETTERS_DIR.exists():
         return 0
     count = 0
@@ -537,9 +538,7 @@ def build(include_drafts=False, include_letters=False):
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    # Letters (and their theme) are never deployed: only the local preview builds them.
-    ignore = None if include_letters else shutil.ignore_patterns("letters")
-    shutil.copytree(STATIC_DIR, OUT / "static", ignore=ignore)
+    shutil.copytree(STATIC_DIR, OUT / "static")
     (OUT / ".nojekyll").write_text("")  # tell GitHub Pages not to run Jekyll
 
     posts = load_posts(include_drafts)
@@ -556,9 +555,7 @@ def build(include_drafts=False, include_letters=False):
     build_pages(pages)
     build_404()
     build_editor()
-    if include_letters:
-        n = build_letters()
-        print(f"Letters (local preview only): {n} at /letters/<name>/")
+    build_letters()   # hidden pages: published, but never linked from the journal
     build_feed(posts)
     build_sitemap(posts, pages)
     print(f"Built {len(posts)} posts and {len(pages)} pages into {OUT.relative_to(ROOT)}/")

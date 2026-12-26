@@ -113,11 +113,12 @@ parchment and deep green, with a matching dark mode. Both fonts are bundled in `
 (SIL Open Font License), so the site makes no requests to Google or any other third party.
 Colours live at the top of `static/style.css` if you ever want to tweak them.
 
-## Letters (not on the website)
+## Letters (hidden pages)
 
 `letters/` holds personal pieces with their own theme (`static/letters/`: Pinyon Script +
-Cormorant Garamond, letter paper and a wax seal). The live site never builds them: no page,
-no link, nothing in the feed or sitemap. To read one with its theme, run `python build.py serve`
-and open http://localhost:8000/letters/<name>/ (e.g. `/letters/to-my-first-love/`).
+Cormorant Garamond, letter paper and a wax seal). Each one is published at
+`https://thandav27.github.io/letters/<name>/` (e.g. `/letters/to-my-first-love/`) but is never
+linked from the journal: not in the menu, home page, Entries, Themes, RSS feed or sitemap, and
+search engines are asked not to list it. Only people you give the address to will find it.
 
-Heads-up: this repository is public, so the text in `letters/` can still be read on GitHub.
+Heads-up: this repository is public, so the text in `letters/` can also be read on GitHub.
