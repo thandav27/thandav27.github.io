@@ -497,7 +497,7 @@ def build_letters():
   <div class="verse">
 {verse}
   </div>
-  <div class="seal" aria-hidden="true"><span>T</span></div>
+  <div class="signoff"><span class="always">Always,</span><span class="initials">TK</span></div>
 </main>
 </body>
 </html>
